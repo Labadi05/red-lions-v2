@@ -4,8 +4,8 @@
 
 
 ## 1: Node.js basics
-- [ ] : Project setup, npm, first module
-- [ ] : First web server
+- [x] : Project setup, npm, first module
+- [x] : First web server
 - [ ] : Requests and routes
 - [ ] : Serve HTML, CSS, logo and photos
 - [ ] : Capstone: first Red Lions site (Home, Squad, Contact)
