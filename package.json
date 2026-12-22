@@ -2,7 +2,7 @@
   "name": "red-lions-v2",
   "version": "1.0.0",
   "main": "main.js",
- "description": "A website for a football community team created by the captain ",
+  "description": "A website for a football community team created by the captain ",
   "homepage": "https://github.com/Labadi05/red-lions-v2#readme",
   "bugs": {
     "url": "https://github.com/Labadi05/red-lions-v2/issues"
@@ -13,8 +13,10 @@
   },
   "license": "ISC",
   "author": "AYOUB",
-  
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "http-status-codes": "^2.3.0"
   }
 }
