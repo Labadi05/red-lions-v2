@@ -7,7 +7,7 @@
 - [x] : Project setup, npm, first module
 - [x] : First web server
 - [x] : Requests and routes
-- [ ] : Serve HTML, CSS, logo and photos
+- [x] : Serve HTML, CSS, logo and photos
 - [ ] : Capstone: first Red Lions site (Home, Squad, Contact)
 
 ## 2: Express.js
