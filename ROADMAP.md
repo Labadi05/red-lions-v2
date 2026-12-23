@@ -8,7 +8,7 @@
 - [x] : First web server
 - [x] : Requests and routes
 - [x] : Serve HTML, CSS, logo and photos
-- [ ] : Capstone: first Red Lions site (Home, Squad, Contact)
+- [x] : Capstone: first Red Lions site (Home, Squad, Contact)
 
 ## 2: Express.js
 - [ ] : Move to Express
