@@ -28,5 +28,16 @@ router.get("/style.css", serveFile("public/css/style.css", "text/css"));
 router.get("/logo.png", serveFile("public/images/logo.png", "image/png"));
 router.get("/favicon.png", serveFile("public/images/favicon.png", "image/png"));
 
+
+// one route for every photo in the players folder
+const imageTypes = { jpg: "image/jpeg", png: "image/png" };
+
+fs.readdirSync("public/images/players").forEach(file => {
+  const type = imageTypes[file.split(".").pop()];
+  if (type) {
+    router.get(`/players/${file}`, serveFile(`public/images/players/${file}`, type));
+  }
+});
+
 http.createServer(router.handle).listen(port);
 console.log(`The server has started and is listening on port number: ${port}`);
