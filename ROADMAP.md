@@ -11,7 +11,7 @@
 - [x] : Capstone: first Red Lions site (Home, Squad, Contact)
 
 ## 2: Express.js
-- [ ] : Move to Express
+- [x] : Move to Express
 - [ ] : Routes and controllers (MVC)
 - [ ] : EJS layouts, custom team design, Squad page
 - [ ] : Error pages and static files
