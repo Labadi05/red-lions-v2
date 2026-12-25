@@ -6,6 +6,7 @@ const port = 3000,
   app = express();
 
 const homeController = require("./controllers/homeController");
+const errorController = require("./controllers/errorController");
 
 // render .ejs views inside views/layout.ejs
 app.set("view engine", "ejs");
@@ -29,6 +30,10 @@ app.get("/squad", homeController.showSquad);
 app.get("/squad/:number", homeController.showPlayer);
 app.get("/contact", homeController.showContact);
 app.post("/contact", homeController.receiveMessage);
+
+app.use(errorController.pageNotFound);
+app.use(errorController.logErrors);
+app.use(errorController.internalError);
 
 
 app.listen(port, () => {

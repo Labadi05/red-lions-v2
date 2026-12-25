@@ -13,8 +13,8 @@
 ## 2: Express.js
 - [x] : Move to Express
 - [x] : Routes and controllers (MVC)
-- [ ] : EJS layouts, custom team design, Squad page
-- [ ] : Error pages and static files
+- [x] : EJS layouts, custom team design, Squad page
+- [x] : Error pages and static files
 - [ ] : Capstone, plus a test deploy opened from a phone in China
 
 ## 3: Database
