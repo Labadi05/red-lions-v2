@@ -43,6 +43,22 @@ nav .brand {
   letter-spacing: 0.08em;
 }
 
+/* logo in the nav bar */
+nav {
+  align-items: center;
+}
+
+nav .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+nav .brand img {
+  height: 3rem;
+  width: auto;
+}
+
 main {
   flex: 1;
   width: min(40rem, 100% - 2rem);
@@ -124,8 +140,16 @@ form {
   margin: 2rem auto 0;
   text-align: left;
 }
-label { display: grid; gap: 0.4rem; font-weight: 600; color: var(--green); }
-input, textarea {
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: var(--green);
+}
+
+input,
+textarea {
   width: 100%;
   padding: 0.75rem 0.9rem;
   font: inherit;
@@ -134,12 +158,18 @@ input, textarea {
   border: 1px solid #c9c3b4;
   border-radius: 6px;
 }
-textarea { resize: vertical; }
-input:focus, textarea:focus {
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
   outline: 3px solid var(--gold);
   outline-offset: 1px;
   background: white;
 }
+
 form .button {
   margin-top: 0;
   border: 0;
@@ -147,4 +177,7 @@ form .button {
   font-weight: 600;
   cursor: pointer;
 }
-form .button:hover { background: var(--green); }
+
+form .button:hover {
+  background: var(--green);
+}
