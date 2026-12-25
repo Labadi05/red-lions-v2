@@ -19,11 +19,11 @@ exports.showHome = (req, res) => res.render("index", { pageTitle: "Home" });
 exports.showSquad = (req, res) => res.render("squad", { pageTitle: "Squad", players: getPlayers() });
 exports.showContact = (req, res) => res.render("contact", { pageTitle: "Contact" });
 
-exports.showPlayer = (req, res) => {
+exports.showPlayer = (req, res, next) => {
   const player = getPlayers().find(p => p.number === req.params.number);
 
   if (player) res.sendFile(path.join(photos, player.file));
-  else res.status(404).send("No player has that number.");
+  else next(); // no such player: continue to the 404 page
 };
 
 exports.receiveMessage = (req, res) => {
