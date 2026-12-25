@@ -30,3 +30,10 @@ exports.receiveMessage = (req, res) => {
   console.log(req.body);
   res.render("thanks", { pageTitle: "Thank you", name: req.body.name });
 };
+
+const events = [
+  { title: "Weekly training", date: "This week ", time: "time to be announced ", place: "LUT Staduim" },
+  { title: "Next match", date: "Next Week", time: "time to be announced ", place: "Jinzhou Staduim" }
+];
+
+exports.showMatches = (req, res) => res.render("matches", { pageTitle: "Matches", events });
