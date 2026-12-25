@@ -1,9 +1,12 @@
 "use strict";
 
-const port = 3000,
-  express = require("express"),
+"use strict";
+
+const express = require("express"),
   layouts = require("express-ejs-layouts"),
   app = express();
+
+app.set("port", process.env.PORT || 3000);
 
 const homeController = require("./controllers/homeController");
 const errorController = require("./controllers/errorController");
@@ -30,12 +33,13 @@ app.get("/squad", homeController.showSquad);
 app.get("/squad/:number", homeController.showPlayer);
 app.get("/contact", homeController.showContact);
 app.post("/contact", homeController.receiveMessage);
+app.get("/matches", homeController.showMatches);
 
 app.use(errorController.pageNotFound);
 app.use(errorController.logErrors);
 app.use(errorController.internalError);
 
 
-app.listen(port, () => {
-  console.log(`The Express.js server is listening on port number: ${port}`);
+app.listen(app.get("port"), () => {
+  console.log(`The Express.js server is listening on port number: ${app.get("port")}`);
 });

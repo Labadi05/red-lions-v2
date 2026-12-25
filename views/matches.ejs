@@ -1,0 +1,7 @@
+<h1>Matches and Training</h1>
+<% events.forEach(event => { %>
+  <article>
+    <h2><%= event.title %></h2>
+    <p><%= event.date %> · <%= event.time %> · <%= event.place %></p>
+  </article>
+<% }) %>
