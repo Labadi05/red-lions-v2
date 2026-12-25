@@ -1,0 +1,10 @@
+<h1>Our Squad</h1>
+<p><%= players.length %> players</p>
+<div class="squad">
+  <% players.forEach(player => { %>
+    <figure>
+      <img src="/players/<%= player.file %>" alt="<%= player.name %>" loading="lazy">
+      <figcaption><strong><%= player.number %> · <%= player.name %></strong></figcaption>
+    </figure>
+  <% }) %>
+</div>

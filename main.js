@@ -2,10 +2,14 @@
 
 const port = 3000,
   express = require("express"),
-  path = require("path"),
+  layouts = require("express-ejs-layouts"),
   app = express();
 
 const homeController = require("./controllers/homeController");
+
+// render .ejs views inside views/layout.ejs
+app.set("view engine", "ejs");
+app.use(layouts);
 
 // middleware: runs for every request, before the routes
 app.use((req, res, next) => {
