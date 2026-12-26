@@ -38,20 +38,21 @@ app.use(errorController.logErrors);
 app.use(errorController.internalError);
 
 // MongoDB connection
-
-const { MongoClient } = require("mongodb");
-const dbURL = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017";
+const mongoose = require("mongoose");
+const Message = require("./models/message");
+const dbURL = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/red_lions_db";
 
 const connectToDatabase = async () => {
-  const client = new MongoClient(dbURL, { serverSelectionTimeoutMS: 5000 });
   try {
-    await client.connect();
-    const contacts = client.db("red_lions_db").collection("contacts");
-    console.log(await contacts.find().toArray());
+    await mongoose.connect(dbURL, { serverSelectionTimeoutMS: 5000 });
+    console.log("Connected to MongoDB");
+
+    const existing = await Message.findOne({ name: "Test Fan" });
+    if (!existing) await Message.create({ name: "Test Fan", message: "Go Lions!" });
+
+    console.log(await Message.find());
   } catch (error) {
-    console.log(`Database not available: ${error.message}`);
-  } finally {
-    await client.close();
+    console.log(`Database error: ${error.message}`);
   }
 };
 
