@@ -19,7 +19,7 @@
 
 ## 3: Database
 - [x] : MongoDB
-- [ ] : Mongoose models
+- [x] : Mongoose models
 - [ ] : Controllers and models
 - [ ] : Capstone: "Join or follow the team" form
 
