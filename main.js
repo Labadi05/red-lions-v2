@@ -1,7 +1,5 @@
 "use strict";
 
-"use strict";
-
 const express = require("express"),
   layouts = require("express-ejs-layouts"),
   app = express();
@@ -38,6 +36,26 @@ app.get("/matches", homeController.showMatches);
 app.use(errorController.pageNotFound);
 app.use(errorController.logErrors);
 app.use(errorController.internalError);
+
+// MongoDB connection
+
+const { MongoClient } = require("mongodb");
+const dbURL = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017";
+
+const connectToDatabase = async () => {
+  const client = new MongoClient(dbURL, { serverSelectionTimeoutMS: 5000 });
+  try {
+    await client.connect();
+    const contacts = client.db("red_lions_db").collection("contacts");
+    console.log(await contacts.find().toArray());
+  } catch (error) {
+    console.log(`Database not available: ${error.message}`);
+  } finally {
+    await client.close();
+  }
+};
+
+connectToDatabase();
 
 
 app.listen(app.get("port"), () => {
