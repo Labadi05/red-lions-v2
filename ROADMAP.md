@@ -18,7 +18,7 @@
 - [x] : Capstone, plus a test deploy opened from a phone in China
 
 ## 3: Database
-- [ ] : MongoDB
+- [x] : MongoDB
 - [ ] : Mongoose models
 - [ ] : Controllers and models
 - [ ] : Capstone: "Join or follow the team" form
