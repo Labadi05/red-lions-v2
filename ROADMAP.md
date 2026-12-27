@@ -21,7 +21,7 @@
 - [x] : MongoDB
 - [x] : Mongoose models
 - [x] : Controllers and models
-- [ ] : Capstone: "Join or follow the team" form
+- [x] : Capstone: "Join or follow the team" form
 
 ## 4: CRUD
 - [ ] : Validations and associations
