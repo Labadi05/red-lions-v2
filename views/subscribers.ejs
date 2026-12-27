@@ -1,0 +1,7 @@
+<h1>Subscribers</h1>
+<% subscribers.forEach(person => { %>
+  <article>
+    <h2><%= person.name %></h2>
+    <p><%= person.email %> · <%= person.interest %></p>
+  </article>
+<% }) %>

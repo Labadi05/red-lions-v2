@@ -1,0 +1,13 @@
+<h1>Join or follow the team</h1>
+<p>Only the team uses your details, to contact you.</p>
+<form action="/join" method="post">
+  <label>Your name <input type="text" name="name" maxlength="50" required></label>
+  <label>Email <input type="email" name="email" required></label>
+  <label>I want to
+    <select name="interest">
+      <option value="play">Play with Red Lions</option>
+      <option value="follow">Follow the team</option>
+    </select>
+  </label>
+  <button class="button" type="submit">Send</button>
+</form>

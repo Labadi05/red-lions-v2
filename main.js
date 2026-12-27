@@ -9,6 +9,7 @@ app.set("port", process.env.PORT || 3000);
 const homeController = require("./controllers/homeController");
 const messagesController = require("./controllers/messagesController");
 const errorController = require("./controllers/errorController");
+const subscribersController = require("./controllers/subscribersController");
 
 // render .ejs views inside views/layout.ejs
 app.set("view engine", "ejs");
@@ -38,6 +39,11 @@ if (!process.env.RENDER) {
 }
 
 app.get("/matches", homeController.showMatches);
+app.get("/join", subscribersController.showJoinForm);
+app.post("/join", subscribersController.saveSubscriber);
+if (!process.env.RENDER) {
+  app.get("/subscribers", subscribersController.getAllSubscribers);
+}
 
 app.use(errorController.pageNotFound);
 app.use(errorController.logErrors);
