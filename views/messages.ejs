@@ -1,0 +1,8 @@
+<h1>Messages</h1>
+<% messages.forEach(item => { %>
+  <article>
+    <h2><%= item.name %></h2>
+    <p><%= item.message %></p>
+    <small><%= item.sentAt.toLocaleString() %></small>
+  </article>
+<% }) %>
