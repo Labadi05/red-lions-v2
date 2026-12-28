@@ -24,7 +24,7 @@
 - [x] : Capstone: "Join or follow the team" form
 
 ## 4: CRUD
-- [ ] : Validations and associations
+- [x] : Validations and associations
 - [ ] : User model
 - [ ] : Create and read
 - [ ] : Update and delete
