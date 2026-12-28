@@ -25,7 +25,7 @@
 
 ## 4: CRUD
 - [x] : Validations and associations
-- [ ] : User model
+- [x] : User model
 - [ ] : Create and read
 - [ ] : Update and delete
 - [ ] : Capstone: manage players, matches and trainings
