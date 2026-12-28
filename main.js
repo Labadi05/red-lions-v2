@@ -10,6 +10,7 @@ const homeController = require("./controllers/homeController");
 const messagesController = require("./controllers/messagesController");
 const errorController = require("./controllers/errorController");
 const subscribersController = require("./controllers/subscribersController");
+const usersController = require("./controllers/usersController");
 
 // render .ejs views inside views/layout.ejs
 app.set("view engine", "ejs");
@@ -43,6 +44,9 @@ app.get("/join", subscribersController.showJoinForm);
 app.post("/join", subscribersController.saveSubscriber);
 if (!process.env.RENDER) {
   app.get("/subscribers", subscribersController.getAllSubscribers);
+}
+if (!process.env.RENDER) {
+  app.get("/users", usersController.index);
 }
 
 app.use(errorController.pageNotFound);
