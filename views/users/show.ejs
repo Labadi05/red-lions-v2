@@ -3,4 +3,9 @@
   <tr><th>Email</th><td><%= user.email %></td></tr>
   <tr><th>Subscriber</th><td><%= user.subscribedAccount ? "Yes" : "No" %></td></tr>
 </table>
+<p><a href="/users/<%= user._id %>/edit">Edit</a></p>
+<form action="/users/<%= user._id %>/delete?_method=DELETE" method="post"
+      onsubmit="return confirm('Delete this user?')">
+  <button class="button" type="submit">Delete</button>
+</form>
 <p><a href="/users">All users</a></p>
