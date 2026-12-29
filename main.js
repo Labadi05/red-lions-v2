@@ -46,6 +46,9 @@ if (!process.env.RENDER) {
   app.get("/subscribers", subscribersController.getAllSubscribers);
 }
 if (!process.env.RENDER) {
+  app.get("/users/new", usersController.new);
+  app.post("/users/create", usersController.create);
+  app.get("/users/:id", usersController.show);
   app.get("/users", usersController.index);
 }
 
