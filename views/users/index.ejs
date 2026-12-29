@@ -3,6 +3,6 @@
 <table>
   <tr><th>Name</th><th>Email</th></tr>
   <% users.forEach(user => { %>
-    <tr><td><a href="/users/<%= user._id %>"><%= user.fullName %></a></td></tr>
+    <tr><td><a href="/users/<%= user._id %>"><%= user.fullName %></a></td><td><%= user.email %></td></tr>
   <% }) %>
 </table>

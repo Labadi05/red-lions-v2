@@ -2,6 +2,7 @@
 
 const express = require("express"),
   layouts = require("express-ejs-layouts"),
+  methodOverride = require("method-override"),
   app = express();
 
 app.set("port", process.env.PORT || 3000);
@@ -28,6 +29,8 @@ app.use(express.static("public/images"));
 
 // reads the data sent by HTML forms into req.body
 app.use(express.urlencoded({ extended: false }));
+// lets a form send PUT and DELETE
+app.use(methodOverride("_method"));
 
 app.get("/", homeController.showHome);
 app.get("/squad", homeController.showSquad);
@@ -49,6 +52,9 @@ if (!process.env.RENDER) {
   app.get("/users/new", usersController.new);
   app.post("/users/create", usersController.create);
   app.get("/users/:id", usersController.show);
+  app.get("/users/:id/edit", usersController.edit);
+  app.put("/users/:id/update", usersController.update);
+  app.delete("/users/:id/delete", usersController.delete);
   app.get("/users", usersController.index);
 }
 
