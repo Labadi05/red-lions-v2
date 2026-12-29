@@ -1,7 +1,8 @@
 "use strict";
 
 const mongoose = require("mongoose"),
-  { Schema } = mongoose;
+  { Schema } = mongoose,
+    Subscriber = require("./subscriber");
 
 const userSchema = new Schema({
   name: {
@@ -16,6 +17,13 @@ const userSchema = new Schema({
 
 userSchema.virtual("fullName").get(function () {
   return `${this.name.first} ${this.name.last || ""}`.trim();
+});
+
+// runs just before a user is saved
+userSchema.pre("save", async function () {
+  if (!this.subscribedAccount) {
+    this.subscribedAccount = await Subscriber.findOne({ email: this.email });
+  }
 });
 
 module.exports = mongoose.model("User", userSchema);
