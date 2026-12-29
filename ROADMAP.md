@@ -27,7 +27,7 @@
 - [x] : Validations and associations
 - [x] : User model
 - [x] : Create and read
-- [ ] : Update and delete
+- [x] : Update and delete
 - [ ] : Capstone: manage players, matches and trainings
 
 ## 5: Accounts
