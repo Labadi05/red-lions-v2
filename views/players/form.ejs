@@ -1,0 +1,17 @@
+<h1><%= player.isNew ? "New player" : "Edit player" %></h1>
+<% if (error) { %>
+  <p><%= error %></p>
+<% } %>
+<form action="<%= action %>" method="post">
+  <label>Name <input type="text" name="name" value="<%= player.name %>" required></label>
+  <label>Number <input type="text" name="number" value="<%= player.number %>" required></label>
+  <label>Position
+    <select name="position">
+      <% positions.forEach(position => { %>
+        <option <%= position === player.position ? "selected" : "" %>><%= position %></option>
+      <% }) %>
+    </select>
+  </label>
+  <button class="button" type="submit">Save</button>
+</form>
+<p><a href="/admin/players">All players</a></p>

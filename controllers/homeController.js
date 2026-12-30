@@ -15,6 +15,7 @@ const getPlayers = () =>
     })
     .sort((a, b) => a.number - b.number);
 
+exports.getPlayers = getPlayers;
 exports.showHome = (req, res) => res.render("index", { pageTitle: "Home" });
 exports.showSquad = (req, res) => res.render("squad", { pageTitle: "Squad", players: getPlayers() });
 exports.showContact = (req, res) => res.render("contact", { pageTitle: "Contact" });

@@ -200,3 +200,9 @@ td {
   padding: 0.5rem;
   border-bottom: 1px solid var(--gold);
 }
+
+/* small form inside a table cell */
+form.inline {
+  display: inline;
+  margin: 0;
+}
