@@ -49,6 +49,7 @@ if (!process.env.RENDER) {
   app.get("/subscribers", subscribersController.getAllSubscribers);
 }
 if (!process.env.RENDER) {
+  app.use("/admin/players", require("./routes/playerRoutes"));
   app.get("/users/new", usersController.new);
   app.post("/users/create", usersController.create);
   app.get("/users/:id", usersController.show);
