@@ -28,7 +28,7 @@
 - [x] : User model
 - [x] : Create and read
 - [x] : Update and delete
-- [ ] : Capstone: manage players, matches and trainings
+- [x] : Capstone: manage players, matches and trainings
 
 ## 5: Accounts
 - [ ] : Sessions and flash messages
