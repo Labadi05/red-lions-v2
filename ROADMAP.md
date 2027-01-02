@@ -31,7 +31,7 @@
 - [x] : Capstone: manage players, matches and trainings
 
 ## 5: Accounts
-- [ ] : Sessions and flash messages
+- [x] : Sessions and flash messages
 - [ ] : Login and password hashing
 - [ ] : Passport authentication
 - [ ] : Capstone: captain and player accounts 
