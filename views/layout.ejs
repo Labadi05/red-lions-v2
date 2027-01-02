@@ -10,6 +10,12 @@
 <body>
   <%- include("partials/navigation") %>
   <main>
+    <% (flashMessages.success || []).forEach(text => { %>
+  <p class="flash success"><%= text %></p>
+    <% }) %>
+    <% (flashMessages.error || []).forEach(text => { %>
+  <p class="flash error"><%= text %></p>
+    <% }) %>
     <%- body %>
   </main>
   <%- include("partials/footer") %>

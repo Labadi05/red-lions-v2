@@ -3,6 +3,9 @@
 const express = require("express"),
   layouts = require("express-ejs-layouts"),
   methodOverride = require("method-override"),
+  session = require("express-session"),
+  flash = require("connect-flash"),
+  crypto = require("crypto"),
   app = express();
 
 app.set("port", process.env.PORT || 3000);
@@ -31,6 +34,20 @@ app.use(express.static("public/images"));
 app.use(express.urlencoded({ extended: false }));
 // lets a form send PUT and DELETE
 app.use(methodOverride("_method"));
+// sessions remember a visitor between requests
+app.use(session({
+  secret: process.env.SESSION_SECRET || crypto.randomBytes(32).toString("hex"),
+  resave: false,
+  saveUninitialized: false,
+  cookie: { maxAge: 1000 * 60 * 60 }
+}));
+app.use(flash());
+
+// hands any waiting messages to the views
+app.use((req, res, next) => {
+  res.locals.flashMessages = req.session.flash ? req.flash() : {};
+  next();
+});
 
 app.get("/", homeController.showHome);
 app.get("/squad", homeController.showSquad);

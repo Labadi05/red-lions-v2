@@ -17,6 +17,7 @@ module.exports = ({ Model, views, url, fromForm, populate = "", extras = async (
     item.set(fromForm(req.body));
     try {
       await item.save();
+      req.flash("success", "Saved.");
       res.redirect(url);
     } catch (error) {
       if (error.name !== "ValidationError") return next(error);
@@ -53,6 +54,7 @@ module.exports = ({ Model, views, url, fromForm, populate = "", extras = async (
       const item = await find(req.params.id);
       if (!item) return next();
       await item.deleteOne();
+      req.flash("success", "Deleted.");
       res.redirect(url);
     }
   };

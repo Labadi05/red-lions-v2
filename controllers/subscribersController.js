@@ -11,20 +11,15 @@ exports.saveSubscriber = async (req, res) => {
       email: req.body.email,
       interest: req.body.interest
     });
-    res.render("joined", { pageTitle: "Welcome", name: saved.name });
+    req.flash("success", `Welcome, ${saved.name}! We saved your details.`);
+    res.redirect("/");
   } catch (error) {
     console.log(`Could not save the subscriber: ${error.message}`);
-    let status = 500,
-      problem = "Sorry, something went wrong. Please try again later.";
-    if (error.name === "ValidationError") {
-      status = 400;
-      problem = "Please check your name and email.";
-    }
-    if (error.code === 11000) {
-      status = 400;
-      problem = "That email is already on our list.";
-    }
-    res.status(status).send(`${problem} <a href="/join">Back</a>`);
+    let problem = "Sorry, something went wrong. Please try again later.";
+    if (error.name === "ValidationError") problem = "Please check your name and email.";
+    if (error.code === 11000) problem = "That email is already on our list.";
+    req.flash("error", problem);
+    res.redirect("/join");
   }
 };
 
