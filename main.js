@@ -50,6 +50,7 @@ if (!process.env.RENDER) {
 }
 if (!process.env.RENDER) {
   app.use("/admin/players", require("./routes/playerRoutes"));
+  app.use("/admin", require("./routes/adminRoutes"));
   app.get("/users/new", usersController.new);
   app.post("/users/create", usersController.create);
   app.get("/users/:id", usersController.show);
