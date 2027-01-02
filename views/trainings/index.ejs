@@ -1,0 +1,17 @@
+<h1>Manage trainings</h1>
+<p><a href="/admin/trainings/new">Add a training</a></p>
+<table>
+  <% items.forEach(item => { %>
+    <tr>
+      <td><%= time.showDate(item.date) %></td>
+      <td><%= item.place %> (<%= item.players.length %> players)</td>
+      <td><a href="/admin/trainings/<%= item._id %>/edit">Edit</a></td>
+      <td>
+        <form class="inline" action="/admin/trainings/<%= item._id %>?_method=DELETE" method="post"
+              onsubmit="return confirm('Delete this?')">
+          <button type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+</table>

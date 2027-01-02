@@ -1,0 +1,13 @@
+<h1><%= item.isNew ? "New match" : "Edit match" %></h1>
+<% if (error) { %>
+  <p><%= error %></p>
+<% } %>
+<form action="<%= action %>" method="post">
+  <label>Date and time <input type="datetime-local" name="date" value="<%= time.toInput(item.date) %>" required></label>
+  <label>Opponent <input type="text" name="opponent" value="<%= item.opponent %>" required></label>
+  <label>Place <input type="text" name="place" value="<%= item.place %>" required></label>
+  <label>Our score <input type="number" name="ourScore" min="0" value="<%= item.ourScore %>"></label>
+  <label>Their score <input type="number" name="theirScore" min="0" value="<%= item.theirScore %>"></label>
+  <button class="button" type="submit">Save</button>
+</form>
+<p><a href="/admin/matches">All matches</a></p>

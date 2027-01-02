@@ -206,3 +206,15 @@ form.inline {
   display: inline;
   margin: 0;
 }
+
+/* attendance checkboxes */
+label.check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 400;
+}
+
+label.check input {
+  width: auto;
+}

@@ -1,7 +1,11 @@
 "use strict";
 
 const fs = require("fs"),
-  path = require("path");
+  path = require("path"),
+  mongoose = require("mongoose"),
+  Match = require("../models/match"),
+  Training = require("../models/training"),
+  time = require("../utils/time");
 
 const photos = path.join(__dirname, "..", "public", "images", "players");
 
@@ -32,9 +36,36 @@ exports.receiveMessage = (req, res) => {
   res.render("thanks", { pageTitle: "Thank you", name: req.body.name });
 };
 
-const events = [
-  { title: "Weekly training", date: "This week ", time: "time to be announced ", place: "LUT Staduim" },
-  { title: "Next match", date: "Next Week", time: "time to be announced ", place: "Jinzhou Staduim" }
+// shown until the database has upcoming events
+const placeholders = [
+  { title: "Weekly training", date: "This week", time: "time to be announced", place: "LUT Stadium" },
+  { title: "Next match", date: "Next week", time: "time to be announced", place: "Jinzhou Stadium" }
 ];
 
-exports.showMatches = (req, res) => res.render("matches", { pageTitle: "Matches", events });
+const toEvent = (title, item) => ({
+  title,
+  date: time.showDate(item.date),
+  time: time.showTime(item.date),
+  place: item.place
+});
+
+const getEvents = async () => {
+  // 1 means "connected"
+  if (mongoose.connection.readyState !== 1) return placeholders;
+
+  const upcoming = { date: { $gte: new Date() } };
+  const [matches, trainings] = await Promise.all([
+    Match.find(upcoming),
+    Training.find(upcoming)
+  ]);
+
+  const events = [
+    ...matches.map(match => ({ when: match.date, ...toEvent(`Match vs ${match.opponent}`, match) })),
+    ...trainings.map(training => ({ when: training.date, ...toEvent("Training", training) }))
+  ].sort((a, b) => a.when - b.when);
+
+  return events.length ? events : placeholders;
+};
+
+exports.showMatches = async (req, res) =>
+  res.render("matches", { pageTitle: "Matches", events: await getEvents() });

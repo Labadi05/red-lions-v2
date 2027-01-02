@@ -1,0 +1,17 @@
+<h1>Manage matches</h1>
+<p><a href="/admin/matches/new">Add a match</a></p>
+<table>
+  <% items.forEach(item => { %>
+    <tr>
+      <td><%= time.showDate(item.date) %></td>
+      <td><%= item.opponent %></td>
+      <td><a href="/admin/matches/<%= item._id %>/edit">Edit</a></td>
+      <td>
+        <form class="inline" action="/admin/matches/<%= item._id %>?_method=DELETE" method="post"
+              onsubmit="return confirm('Delete this?')">
+          <button type="submit">Delete</button>
+        </form>
+      </td>
+    </tr>
+  <% }) %>
+</table>
