@@ -20,6 +20,7 @@ module.exports = {
         email: req.body.email,
         password: req.body.password
       });
+      req.flash("success", "User created.");
       res.redirect(`/users/${user._id}`);
     } catch (error) {
       if (error.name !== "ValidationError" && error.code !== 11000) return next(error);
@@ -60,6 +61,7 @@ module.exports = {
 
     try {
       await user.save();
+      req.flash("success", "User updated.");
       res.redirect(`/users/${user._id}`);
     } catch (error) {
       if (error.name !== "ValidationError" && error.code !== 11000) return next(error);
@@ -75,6 +77,7 @@ module.exports = {
     if (!mongoose.isValidObjectId(req.params.id)) return next();
 
     await User.findByIdAndDelete(req.params.id);
+    req.flash("success", "User deleted.");
     res.redirect("/users");
   }
 };

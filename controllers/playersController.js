@@ -22,6 +22,7 @@ const savePlayer = async (req, res, next, player, action) => {
 
   try {
     await player.save();
+    req.flash("success", "Saved.");
     res.redirect("/admin/players");
   } catch (error) {
     if (error.name !== "ValidationError") return next(error);
@@ -57,6 +58,7 @@ module.exports = {
     const player = await findPlayer(req.params.id);
     if (!player) return next();
     await player.deleteOne();
+    req.flash("success", "Deleted.");
     res.redirect("/admin/players");
   },
 
